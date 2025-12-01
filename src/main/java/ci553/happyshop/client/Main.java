@@ -1,18 +1,18 @@
 package ci553.happyshop.client;
 
-import ci553.happyshop.client.customer.*;
+import ci553.happyshop.client.LoginRegistration.*;
 
-import ci553.happyshop.client.emergency.EmergencyExit;
-import ci553.happyshop.client.orderTracker.OrderTracker;
-import ci553.happyshop.client.picker.PickerController;
-import ci553.happyshop.client.picker.PickerModel;
-import ci553.happyshop.client.picker.PickerView;
-//test
+import ci553.happyshop.client.customer.*;
 import ci553.happyshop.client.warehouse.*;
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.storageAccess.DatabaseRWFactory;
 import javafx.application.Application;
+import ci553.happyshop.client.emergency.EmergencyExit;
+import ci553.happyshop.client.orderTracker.OrderTracker;
+import ci553.happyshop.client.picker.PickerController;
+import ci553.happyshop.client.picker.PickerModel;
+import ci553.happyshop.client.picker.PickerView;
 import javafx.stage.Stage;
 import java.io.IOException;
 
@@ -42,21 +42,76 @@ public class Main extends Application {
     //starts the system
     @Override
     public void start(Stage window) throws IOException {
-        startCustomerClient();
-        startPickerClient();
+
+        String userRole = startLoginSystem(); // Start Login System and get the user role
+
+        if (userRole == null) { // If no role is returned (window closed or failed), exit
+            System.out.println("Login/Registration cancelled or failed. Shutting down.");
+            return;
+        }
+
+        System.out.println("Successful login as: " + userRole);
+
+        // Common initializations needed for all roles
         startOrderTracker();
-
-
-
-        // Initializes the order map for the OrderHub. This must be called after starting the observer clients
-        // (such as OrderTracker and Picker clients) to ensure they are properly registered for receiving updates.
         initializeOrderMap();
-
-        startWarehouseClient();
-
-
         startEmergencyExit();
+
+        // Launch the appropriate client based on the successful login role
+        switch (userRole) {
+            case "customer":
+                startCustomerClient();
+                break;
+            case "picker":
+                startPickerClient();
+                break;
+            case "warehouse":
+                startWarehouseClient();
+                break;
+            default:
+                System.err.println("Unknown role: " + userRole + ". Shutting down.");
+                break;
+        }
     }
+
+
+    /** Initializes and displays the separated Login/Registration system.
+     * @return The role (e.g., "customer", "picker", "warehouse") upon successful login/registration, or null if the window is closed.
+     */
+    private String startLoginSystem() {
+
+        UserSessionData sessionModel = new UserSessionData();
+        AccountCreator creatorModel = new AccountCreator();
+
+        ApplicationAuthWindow authView = new ApplicationAuthWindow();
+        NewUserPanel registerPanel = new NewUserPanel();
+
+        AccessControlGate loginController = new AccessControlGate();
+        EnrollmentHandler registerController = new EnrollmentHandler();
+
+        // --- Link Login Components (Login MVC) ---
+        loginController.theLoginModel = sessionModel;
+        loginController.theLoginView = authView;
+
+        // --- Link Register Components (Register MVC) ---
+        registerController.theRegisterModel = creatorModel;
+        registerController.theRegisterView = registerPanel;
+
+        // --- Link Controllers for Success Handoff ---
+        loginController.theRegisterController = registerController;
+        registerController.theLoginController = loginController;
+
+        // --- Link Views to their Controllers and Peer Views ---
+        authView.theController = loginController;
+        authView.theRegisterView = registerPanel;
+
+        registerPanel.theController = registerController;
+        registerPanel.theLoginView = authView;
+
+        // Show the login window and wait for it to close
+        return authView.showAndWaitAndGetRole();
+    }
+
 
     /** The customer GUI -search prodduct, add to trolley, cancel/submit trolley, view receipt
      *
@@ -155,6 +210,3 @@ public class Main extends Application {
         EmergencyExit.getEmergencyExit();
     }
 }
-
-
-
