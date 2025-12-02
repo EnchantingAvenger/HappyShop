@@ -13,6 +13,7 @@ import javafx.scene.paint.Color;
 
 /**
  * The User panel for new users to put in their details.
+ *  * This acts as the View in the MVC. Its the View for users who are registering.
  */
 public class NewUserPanel {
 
@@ -38,9 +39,9 @@ public class NewUserPanel {
         backToLoginLink.setOnAction(this::loginLinkActivated);
 
 
-        completeButton.setStyle("-fx-font-size: 14pt; -fx-background-color: #66bb6a;");
-        backToLoginLink.setStyle("-fx-font-size: 10pt; -fx-text-fill: #1395e6; -fx-underline: true;");
-        instructionLabel.setStyle("-fx-font-size: 16pt; -fx-font-weight: bold; -fx-text-fill: darkgreen;");
+        completeButton.setStyle("-fx-font-size: 12pt; -fx-background-color: #66bb6;");
+        backToLoginLink.setStyle("-fx-font-size: 8pt; -fx-text-fill: #1395e6; -fx-underline: true;");
+        instructionLabel.setStyle("-fx-font-size: 12pt; -fx-font-weight: bold; -fx-text-fill: darkgreen;");
 
         // Layout for the register fields and buttons
         panelLayout = new VBox(25); //
@@ -89,7 +90,7 @@ public class NewUserPanel {
     /** Displays an error message on the registration panel. */
     public void showErrorMessage(String message) {
         instructionLabel.setText(message);
-        instructionLabel.setTextFill(Color.DARKRED);
-        instructionLabel.setStyle("-fx-font-size: 16pt; -fx-font-weight: bold;");
+        instructionLabel.setTextFill(Color.DARKORANGE);
+        instructionLabel.setStyle("-fx-font-size: 13pt; -fx-font-weight: bold;");
     }
 }

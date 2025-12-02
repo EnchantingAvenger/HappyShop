@@ -17,6 +17,7 @@ import javafx.stage.Stage;
 
 /**
  * The main application  window, managing the display of login and registration.
+ * This acts as the View in the MVC. Its the View for users who have Logged in.
  */
 public class ApplicationAuthWindow {
 
@@ -25,7 +26,8 @@ public class ApplicationAuthWindow {
 
     private final Stage mainWindow = new Stage();
     private final Scene mainScene;
-    // Login UI components
+    // Login User Interface
+
     private final TextField identifierInput = new TextField();
     private final PasswordField secretInput = new PasswordField();
     private final Label statusDisplay = new Label(" Please provide your credentials to proceed");
@@ -35,12 +37,12 @@ public class ApplicationAuthWindow {
 
 
     public ApplicationAuthWindow() {
-        // LOGIN User Interace Setup
+        // Login User Interface
         identifierInput.setPromptText("Enter Username");
         secretInput.setPromptText("Enter Password");
 
         Button accessButton = new Button(" Login");
-        Hyperlink newUserLink = new Hyperlink("No Account? Enroll Here");
+        Hyperlink newUserLink = new Hyperlink("No Account? Sign Up Here");
 
 
         accessButton.setOnAction(this::accessButtonClicked);
@@ -51,8 +53,8 @@ public class ApplicationAuthWindow {
         newUserLink.setStyle("-fx-font-size: 10pt; -fx-text-fill: #1976D2; -fx-underline: true;");
 
         // Layout for the Username and Password
-        loginLayout = new VBox(25);
-        loginLayout.setPadding(new Insets(40));
+        loginLayout = new VBox(23);
+        loginLayout.setPadding(new Insets(30));
         loginLayout.setAlignment(Pos.CENTER);
         loginLayout.getChildren().addAll(
                 statusDisplay,
@@ -65,7 +67,7 @@ public class ApplicationAuthWindow {
         );
 
 
-        mainScene = new Scene(loginLayout, 600, 600);
+        mainScene = new Scene(loginLayout, 400, 400);
         mainWindow.setScene(mainScene);
         mainWindow.setTitle("Register");
     }
@@ -122,14 +124,14 @@ public class ApplicationAuthWindow {
 
 
 
-    /** : Displays a status or error message. */
+    /** Displays an error message. */
     public void showErrorMessage(String message) {
         statusDisplay.setText(message);
         statusDisplay.setTextFill(Color.DARKRED);
-        statusDisplay.setStyle("-fx-font-size: 16pt; -fx-font-weight: bold;");
+        statusDisplay.setStyle("-fx-font-size: 14pt; -fx-font-weight: bold;");
     }
 
-    /** : Closes the window upon successful authentication. */
+    /** Closes the window on success. */
     public void loginSuccessAndClose(String role) {
         this.successfulRole = role;
         mainWindow.close();        // Closes the stage

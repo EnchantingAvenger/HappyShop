@@ -2,6 +2,7 @@ package ci553.happyshop.client.LoginRegistration;
 
 /**
  * Handles the logic for creating and validating new user accounts.
+ *  * This acts as the Model in the MVC for registering/ new users
  */
 public class AccountCreator {
 

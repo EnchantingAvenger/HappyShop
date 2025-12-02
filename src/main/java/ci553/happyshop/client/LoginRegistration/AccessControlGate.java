@@ -2,6 +2,8 @@ package ci553.happyshop.client.LoginRegistration;
 
 /**
  * The primary controller responsible for the logging in .
+ * This acts as the Controller in the MVC model.
+ * This acts as the Controller in the MVC. Its the Controller for users who have Logged in.
  */
 public class AccessControlGate {
     // Links to the core components
@@ -31,7 +33,7 @@ public class AccessControlGate {
             theLoginView.loginSuccessAndClose(theLoginModel.getTheID());
         } else {
             // If its a failure then display an error
-            theLoginView.showErrorMessage(" Login failed. Please check your Username or Password.");
+            theLoginView.showErrorMessage("Please try again.");
         }
     }
 

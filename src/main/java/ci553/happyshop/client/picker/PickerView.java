@@ -55,7 +55,7 @@ public class PickerView  {
         window.setOnCloseRequest(event -> {
             if (!taOrderDetail.getText().equals("")) {
                 event.consume(); // Prevent window from closing
-                laDetailRootTitle.setText("Pls complete the order before closing.");
+                laDetailRootTitle.setText("Complete the order before closing.");
             }
         });
     }

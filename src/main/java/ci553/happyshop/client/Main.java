@@ -4,6 +4,7 @@ import ci553.happyshop.client.LoginRegistration.*;
 
 import ci553.happyshop.client.customer.*;
 import ci553.happyshop.client.warehouse.*;
+
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.storageAccess.DatabaseRWFactory;
@@ -50,9 +51,9 @@ public class Main extends Application {
             return;
         }
 
-        System.out.println("Successful login as: " + userRole);
+        System.out.println("Welcome, : " + userRole);
 
-        // Common initializations needed for all roles
+        // Common initializations needed for the roles
         startOrderTracker();
         initializeOrderMap();
         startEmergencyExit();
@@ -69,7 +70,7 @@ public class Main extends Application {
                 startWarehouseClient();
                 break;
             default:
-                System.err.println("Unknown role: " + userRole + ". Shutting down.");
+                System.err.println("Role not found: " + userRole + ". Shutting down.");
                 break;
         }
     }
@@ -93,7 +94,7 @@ public class Main extends Application {
         loginController.theLoginModel = sessionModel;
         loginController.theLoginView = authView;
 
-        // --- Link Register Components (Register MVC) ---
+
         registerController.theRegisterModel = creatorModel;
         registerController.theRegisterView = registerPanel;
 
@@ -134,9 +135,7 @@ public class Main extends Application {
         cusModel.databaseRW = databaseRW;
         cusView.start(new Stage());
 
-        //RemoveProductNotifier removeProductNotifier = new RemoveProductNotifier();
-        //removeProductNotifier.cusView = cusView;
-        //cusModel.removeProductNotifier = removeProductNotifier;
+
     }
 
     /** The picker GUI, - for staff to pack customer's order,
@@ -187,7 +186,7 @@ public class Main extends Application {
         WarehouseModel model = new WarehouseModel();
         DatabaseRW databaseRW = DatabaseRWFactory.createDatabaseRW();
 
-        // Link controller, model, and view and start view
+        // Links the MVC (Model View and Controller)
         view.controller = controller;
         controller.model = model;
         model.view = view;

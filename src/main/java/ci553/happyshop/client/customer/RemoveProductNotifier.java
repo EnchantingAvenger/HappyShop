@@ -43,7 +43,7 @@ public class RemoveProductNotifier {
 
     // Create the Scene (only once)
     private void createScene() {
-        Label laTitle = new Label("\u26A0 Some changes have been made to your trolley."); // ⚠️
+        Label laTitle = new Label("\u26A0 Changes have been made."); // ⚠️
         laTitle.setStyle(UIStyle.alertTitleLabelStyle);
 
         taRemoveMsg = new TextArea();

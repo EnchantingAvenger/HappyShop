@@ -2,7 +2,7 @@ package ci553.happyshop.client.LoginRegistration;
 
 /**
  * Manages the active user session and validates login credentials.
- * This acts as the secure session data store.
+ * This acts as the Model in the MVC for logging in
  */
 public class UserSessionData {
 

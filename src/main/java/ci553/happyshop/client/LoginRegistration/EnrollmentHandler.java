@@ -2,6 +2,7 @@ package ci553.happyshop.client.LoginRegistration;
 
 /**
  *  The dedicated controller handling new user registration requests.
+ *   * This acts as the Controller in the MVC. Its the Controller for users who are registering.
  */
 public class EnrollmentHandler {
 
@@ -23,6 +24,7 @@ public class EnrollmentHandler {
 
     /**
      *  Executes the registration process.
+     *
      */
     public void doRegisterAction() {
 
@@ -35,7 +37,7 @@ public class EnrollmentHandler {
             theLoginController.registrationSuccess(theRegisterModel.getRegistrationRole());
         } else {
             // Failure: Display error on the Registration Process
-            theRegisterView.showErrorMessage(" Registration failed! Username or Password is invalid.");
+            theRegisterView.showErrorMessage("Please try again.");
         }
     }
 }
